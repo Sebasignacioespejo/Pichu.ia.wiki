@@ -1,29 +1,30 @@
-### 1.  Repository Configuration Differences:
 
-[BUG] 
-* The POM file uses deprecated and insecure http repositories
 
-[SOLUTION] 
-* Change the POM file to more secure https repositories.
+## 1.  Repository Configuration Differences:
 
-### 2. Fix Dependency and Dependency Version Alignment Resolution:
+The build failed due to unresolved dependencies and insecure/incorrect repository configurations. Key issues included:
 
-[BUG] 
-* The Maven build fails due to unresolved dependency `javax.servlet:servlet-api:3.0.1` from the Spring milestone repository (`HTTP 405 error`). Additionally, there are warnings about duplicate maven-war-plugin declarations and missing plugin versions in the POM file.
+* Servlet API 3.0.1: Unresolvable from deprecated HTTP repositories.
 
-[Solution] 
+* Maven Warnings: Duplicate plugin declarations and missing versions.
 
-* After verify repository configurations, the  Servlet API has been update to `javax.servlet-api:4.0.1`            
+* HTTP Repositories: Blocked by modern Maven due to security policies.
+### Changes Implemented
+
+* Change the POM file to more secure `https` repositories.
+
+* The Maven build fails due to unresolved dependency `javax.servlet:servlet-api:3.0.1` from the Spring milestone repository (`HTTP 405 error`), after verify repository configurations, the  Servlet API has been update to `javax.servlet-api:4.0.1` in:          
  
 ```bash
 <artifactId>servlet-api</artifactId>
 ```
-Changed to
+to
 
 ```bash
 <artifactId>javax.servlet-api</artifactId>
 ```
-And the version was change in:
+the version was change in:
+
 ```bash
 <servlet-api.version>3.0.1</servlet-api.version>
 ```
@@ -34,7 +35,6 @@ to
 
 ```
 
-
 * Removed duplicate maven-war-plugin and add version.
 
 ```bash
@@ -42,7 +42,7 @@ to
   <artifactId>maven-war-plugin</artifactId>
 </plugin>  
 ```
-After removed duplicated, add:
+also after removed duplicated, add:
 
 ```bash
 <plugin>
@@ -51,10 +51,46 @@ After removed duplicated, add:
 </plugin>  
 ```
 
-* Change 
+* Change the facebook version in
 
+```bash
+<springframework.social.facebook.version>3.0.0.M3</springframework.social.facebook.version>
 
+```
+to
 
+```bash
+<springframework.social.facebook.version>2.0.3.RELEASE</springframework.social.facebook.version>
+
+```
+### Another warnings
+
+* [WARNING] The artifact org.hibernate:hibernate-validator:jar:6.0.6.Final has been relocated to org.hibernate.validator:hibernate-validator:jar:6.0.6.Final  
+
+*  Change the dependency block in:
+```bash 
+<groupId>org.hibernate</groupId>
+            
+```
+
+to
+
+```bash 
+<groupId>org.hibernate.validator</groupId>
+```
+
+* Postgresql conector version
+
+```bash
+<postgresql.connector.version>42.1.4</postgresql.connector.version>
+
+```
+to 
+
+```bash
+<postgresql.connector.version>42.2.5</postgresql.connector.version>
+
+```
 
 
 
