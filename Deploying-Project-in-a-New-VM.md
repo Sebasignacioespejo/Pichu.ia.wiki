@@ -40,7 +40,7 @@ sudo mkdir /opt/tomcat
 sudo tar xzvf apache-tomcat-*tar.gz -C /opt/tomcat --strip-components=1
 ```
 
-Next, we need to update the permissions of the files generated for the tomcat user:
+Next, we need to update the permissions of the generated files for the tomcat user:
 
 ```bash
 cd /opt/tomcat
